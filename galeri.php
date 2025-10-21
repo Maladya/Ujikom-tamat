@@ -32,18 +32,26 @@
     $chunk = array_chunk($galeri, 3);
     foreach($chunk as $row) {
     ?>
+    <style>
+        .card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+    </style>
     <div class="row justify-content-center mb-4">
-        <?php foreach($row as $item) { ?>
-        <div class="col-md-4 mb-3">
-            <div class="card shadow" style="width: 100%; min-height: 300px;">
-                <img src="<?= $item['img'] ?>" class="card-img-top object-fit-cover" alt="<?= $item['judul'] ?>" style="height: 200px; width: 100%;">
-                <div class="card-body text-center">
-                    <h5 class="card-title"><?= $item['judul'] ?></h5>
-                </div>
+    <?php foreach($row as $item) { ?>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow" style="width: 100%; min-height: 300px;">
+            <img src="<?= $item['img'] ?>" class="card-img-top object-fit-cover" alt="<?= $item['judul'] ?>" style="height: 200px; width: 100%;">
+            <div class="card-body text-center">
+                <h5 class="card-title"><?= $item['judul'] ?></h5>
             </div>
         </div>
-        <?php } ?>
     </div>
+    <?php } ?>
+</div>
     <?php } ?>
 </div>
 </div>
